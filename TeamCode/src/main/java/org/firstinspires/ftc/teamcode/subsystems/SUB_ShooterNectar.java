@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import com.arcrobotics.ftclib.command.SubsystemBase;
 import com.arcrobotics.ftclib.controller.PIDFController;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -23,9 +24,12 @@ public class SUB_ShooterNectar extends SubsystemBase {
     private static final double kD = 0.0;
     private static final double kF = 14.5;
 
+    public static double FEED_POWER = 1.0;   // open: spin forward to feed balls
+    public static double HOLD_POWER = 0;     // closed: stopped, so balls stay put
+
     private static final double AT_SPEED_TOLERANCE_RPM = 50;
     private final DcMotorEx motor;
-    private final ServoImplEx stopper;
+    private final CRServo stopper;
     private boolean enabled = false;
     private double targetRpm = 0;
     private OpMode m_opMode;
@@ -38,9 +42,8 @@ public class SUB_ShooterNectar extends SubsystemBase {
         motor.setVelocityPIDFCoefficients(kP, kI, kD, kF);
         motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
 
-        stopper = p_opMode.hardwareMap.get(ServoImplEx.class, "stopperNectarServo");
-        stopper.setPwmRange(new PwmControl.PwmRange(500, 2500));
-        stopper.setDirection(Servo.Direction.REVERSE);   // use FORWARD if it turns the wrong way
+        stopper = p_opMode.hardwareMap.get(CRServo.class, "stopperNectarServo");
+        stopper.setDirection(DcMotorSimple.Direction.REVERSE);   // use FORWARD if it turns the wrong way
         setStopperClosed();
 
         m_opMode = p_opMode;
@@ -83,10 +86,10 @@ public class SUB_ShooterNectar extends SubsystemBase {
     // ---- Stopper ----
 
     public void setStopperClosed() {
-        stopper.setPosition(Constants.ShooterConstants.NECTAR_SERVO_INITIAL_POS);
+        stopper.setPower(HOLD_POWER);
     }
 
     public void setStopperOpen() {
-        stopper.setPosition(Constants.ShooterConstants.NECTAR_SERVO_SECOND_POS);
+        stopper.setPower(FEED_POWER);
     }
 }
