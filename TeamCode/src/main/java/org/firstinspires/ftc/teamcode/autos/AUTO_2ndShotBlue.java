@@ -15,7 +15,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import org.firstinspires.ftc.teamcode.GlobalVariables;
 import org.firstinspires.ftc.teamcode.Robot_Auto;
 
-
+//Test
 // Blue mirror of AUTO_2ndShotRed: every X is negated (x -> -x).
 // Headings mirror as (180 - heading), so 90 deg stays 90 deg.
 @Autonomous(name = "AUTO_2ndShotBlue", preselectTeleOp = "Teleop Blue", group = "Auto Blue")
