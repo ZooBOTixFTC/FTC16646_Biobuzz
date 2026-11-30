@@ -19,7 +19,7 @@ import org.firstinspires.ftc.teamcode.GlobalVariables;
  *
  *   Pull forward, watch for our hive (upright) until A2_CUTOFF_SEC.
  *   Seen:     aim + shoot preload, back into the end-wall flower, pull out, aim + shoot, park.
- *   Not seen: drive down the left lane to the garden, collect it, come back up and park.
+ *   Not seen: face the left wall drive straight to the park's x face the garden side drive straight down into the zone.
  *
  * All spots are REAL field inches (this start never touches the garden corner, so the
  * numbers shouldn't be "bent" like Auto 1's). They are guesses: tune on Dashboard.
@@ -31,16 +31,11 @@ public class AUTO_RedFlowerSide_v1 extends AUTO_Base_v2 {
     public static double A2_START_X = -12.5, A2_START_Y = 63;
     public static double A2_WATCH_Y = 56;              // pull forward to here and watch for the hive
     public static double A2_CUTOFF_SEC = 12;           // give up waiting for the hive at this time
-    public static double A2_FLOWER_X = -24, A2_FLOWER_Y = 60;    // backed into the end-wall flower
+    public static double A2_FLOWER_X = -23, A2_FLOWER_Y = 57;    // backed into the end-wall flower
     public static double A2_SHOT_X = -12, A2_SHOT_Y = 52;        // second shot (near where the preload shot works)
     public static double A2_SHOT_HEADING = -95;     // camera aim fixes the rest
-    public static double A2_PARK_X = -63, A2_PARK_Y = 50;
-    // Backup route (hive not seen)
-    public static double A2_LANE_X = -40;
-    public static double A2_GARDEN_X = -66, A2_GARDEN_Y = -58;
-    public static int A2_GARDEN_PAUSE_MS = 1000;
-
-    private Action toWatch, toFlower, flowerToShot, shotToPark, toGarden, gardenToPark;
+    public static double A2_PARK_X = -64, A2_PARK_Y = 38;
+    private Action toWatch, toFlower, flowerToShot, shotToPark, watchToPark;
     private boolean m_hiveSeen = false;
 
     private Pose2d watch() { return pose(A2_START_X, A2_WATCH_Y, -90); }
@@ -68,25 +63,20 @@ public class AUTO_RedFlowerSide_v1 extends AUTO_Base_v2 {
                 .turnTo(Math.toRadians(A2_SHOT_HEADING))
                 .build();
 
-        shotToPark = m_robot.drivetrain.getDrive().actionBuilder(shot())
-                .turnTo(Math.toRadians(-90))
-                .strafeTo(new Vector2d(A2_PARK_X, A2_PARK_Y))
+        shotToPark = m_robot.drivetrain.getDrive().actionBuilder(shot()).turnTo(Math.toRadians(180))      // face the left wall
+                .lineToX(A2_PARK_X)                     // drive straight to the park's x
+                .turnTo(Math.toRadians(-90))      // face the garden side
+                .lineToY(A2_PARK_Y)                     // drive straight down into the zone
                 .build();
 
-        // Backup plan: down the left lane, turn so the intake (back) faces the corner
-        toGarden = m_robot.drivetrain.getDrive().actionBuilder(watch())
-                .strafeTo(new Vector2d(A2_LANE_X, A2_WATCH_Y))
-                .strafeTo(new Vector2d(A2_LANE_X, -30))
-                .turnTo(Math.toRadians(45))
-                .strafeTo(new Vector2d(A2_GARDEN_X, A2_GARDEN_Y))
+        // Backup plan: turn, then drive straight to the park
+        watchToPark = m_robot.drivetrain.getDrive().actionBuilder(watch())
+                .turnTo(Math.toRadians(180))      // face the left wall
+                .lineToX(A2_PARK_X)                     // drive straight to the park's x
+                .turnTo(Math.toRadians(-90))      // face the garden side
+                .lineToY(A2_PARK_Y)                     // drive straight down into the zone
                 .build();
 
-        gardenToPark = m_robot.drivetrain.getDrive().actionBuilder(pose(A2_GARDEN_X, A2_GARDEN_Y, 45))
-                .strafeTo(new Vector2d(A2_LANE_X, -30))
-                .turnTo(Math.toRadians(-90))
-                .strafeTo(new Vector2d(A2_LANE_X, A2_PARK_Y))
-                .strafeTo(new Vector2d(A2_PARK_X, A2_PARK_Y))
-                .build();
     }
 
     @Override
@@ -110,13 +100,8 @@ public class AUTO_RedFlowerSide_v1 extends AUTO_Base_v2 {
                 lap("Done"));
 
         SequentialCommandGroup backupPlan = new SequentialCommandGroup(
-                lap("No hive: backup"),
-                intake(0.8),
-                run(toGarden),
-                lap("In the garden"),
-                new WaitCommand(A2_GARDEN_PAUSE_MS),
-                new InstantCommand(() -> m_robot.m_intake.kIntakeOff()),
-                run(gardenToPark),
+                lap("No hive: park"),
+                run(watchToPark),
                 lap("Done (backup)"));
 
         return new SequentialCommandGroup(

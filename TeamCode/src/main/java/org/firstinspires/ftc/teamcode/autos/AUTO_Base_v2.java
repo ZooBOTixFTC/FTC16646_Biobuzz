@@ -32,7 +32,7 @@ public abstract class AUTO_Base_v2 extends Robot_Auto {
     public static int FEED_MS = 2500;          // intake feeds this long (3500 = slow but sure, 2000 = fast)
 
     // ---- Auto aim (camera) before a shot ----
-    public static boolean USE_AIM = true;      // false = shoot where the path ends, like before
+    public static boolean USE_AIM = false;      // false = shoot where the path ends, like before
     public static double AIM_SIGN = 1;         // flip to -1 if it turns AWAY from the hive
     public static double AIM_MAX_DEG = 25;     // ignore the camera if it says more than this (bad read)
 
