@@ -31,6 +31,7 @@ public class AUTO_GardenWaitRed extends Robot_Auto {
     public static double PARK_X = -91;
 
     public static double WAIT_X = -14;
+    public static double HIVE_CUTOFF_SEC = 22;   // stop waiting for the hive at this match time (seconds)
 
     public static double PARK_Y = 47;
     public static double HIVE_PASS_X = -72;
@@ -184,7 +185,10 @@ public class AUTO_GardenWaitRed extends Robot_Auto {
 
                 run(checkHive),
                 lap("At wait spot"),
-                //placeholder
+                new WaitUntilCommand(() -> m_robot.m_vision.getHiveCluster(true) != null || m_clock.seconds() > HIVE_CUTOFF_SEC),
+                lap("Hive check done"),
+                shootPollen(),
+                lap("Shot 2 done"),
                 lap("Done")
 
 
