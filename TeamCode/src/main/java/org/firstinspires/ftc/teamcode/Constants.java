@@ -11,7 +11,7 @@ public class Constants {
         public static final double POLLEN_TARGET_VELOCITY = 2250;  // flywheel RPM, keep below ~2000
         public static final double POLLEN_SERVO_DELAY_SEC = 1.5;     // longest wait for the wheel to reach speed
         public static final double POLLEN_SERVO_OPEN_SEC = 3.0;      // how long the servo is open and the intake feeds
-        public static final double POLLEN_SERVO_INITIAL_POS = 0.29;   // closed (base) position
+        public static final double POLLEN_SERVO_INITIAL_POS = 0.19;   // closed (base) position
         public static final double POLLEN_SERVO_SECOND_POS = 0.35;    // open position (0.3 = 90 degrees of 300)
 
         public static final double NECTAR_TARGET_VELOCITY = 2000.0;  // flywheel RPM, keep below ~2000
