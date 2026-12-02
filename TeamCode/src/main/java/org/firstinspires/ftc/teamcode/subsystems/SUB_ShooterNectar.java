@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.arcrobotics.ftclib.command.SubsystemBase;
 import com.arcrobotics.ftclib.controller.PIDFController;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
@@ -17,12 +18,14 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Constants;
 
 /** NECTER (top) shooter: one flywheel motor with speed control, plus the ball stopper servo. */
+
+@Config
 public class SUB_ShooterNectar extends SubsystemBase {
     // ---- Speed control gains ----
-    private static final double kP = 33.0;//50.0
-    private static final double kI = 0;
-    private static final double kD = 0.0;
-    private static final double kF = 14.5;
+    public static double kP = 33;//50.0
+    public static double kI = 0;
+    public static double kD = 0.0;
+    public static double kF = 15;
 
     public static double FEED_POWER = 1.0;   // open: spin forward to feed balls
     public static double HOLD_POWER = 0;     // closed: stopped, so balls stay put

@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.autos;
 
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.roadrunner.Action;
+import com.arcrobotics.ftclib.command.ConditionalCommand;
 import com.acmerobotics.roadrunner.Pose2d;
 import com.acmerobotics.roadrunner.Vector2d;
 import com.acmerobotics.roadrunner.ftc.Actions;
@@ -30,8 +31,8 @@ public class AUTO_GardenWaitRed extends Robot_Auto {
 
     public static double PARK_X = -91;
 
-    public static double WAIT_X = -14;
-    public static double HIVE_CUTOFF_SEC = 22;   // stop waiting for the hive at this match time (seconds)
+    public static double WAIT_X = -30;
+    public static double HIVE_CUTOFF_SEC = 18;   // stop waiting for the hive at this match time (seconds)
 
     public static double PARK_Y = 47;
     public static double HIVE_PASS_X = -72;
@@ -186,9 +187,17 @@ public class AUTO_GardenWaitRed extends Robot_Auto {
                 run(checkHive),
                 lap("At wait spot"),
                 new WaitUntilCommand(() -> m_robot.m_vision.getHiveCluster(true) != null || m_clock.seconds() > HIVE_CUTOFF_SEC),
+                new ConditionalCommand(
+                        new SequentialCommandGroup(shootPollen(), lap("Shot 2 done")),      // IF the hive is upright: shoot, then lap "Shot 2 done"
+                        lap("No hive: skip shot"),      // ELSE: just log it, e.g. lap("No hive: skip shot")
+                        () -> m_robot.m_vision.getHiveCluster(true) != null // the check: is our hive cell seen upright?
+                ),
+                run(park),        // use YOUR park path name
+                lap("Done"),
                 lap("Hive check done"),
                 shootPollen(),
                 lap("Shot 2 done"),
+                run(park),
                 lap("Done")
 
 

@@ -151,6 +151,12 @@ public class TELEOP_FieldCentric extends LinearOpMode {
         // Driver Y: backup shot, pollen straight away with NO aiming (Task 4.6).
         // Use it if the camera can't see the hive (unplugged, glare, bad angle).
         AddButtonCommand(m_driverOp, GamepadKeys.Button.Y, new CMD_ShootPollen(m_robot));
+
+        // Driver X (TEST): hold = nectar feeder wheels spin, let go = stop
+        AddButtonToggleCommand(m_driverOp, GamepadKeys.Button.X,
+                new InstantCommand(() -> m_robot.m_shooterNecter.setStopperOpen()),
+                new InstantCommand(() -> m_robot.m_shooterNecter.setStopperClosed())
+        );
         // Dpad Up: FlowPlow goes up, the plow intake stops (triggers work as normal)
         AddButtonCommand(m_driverOp, GamepadKeys.Button.DPAD_UP,
                 new InstantCommand(() -> {
