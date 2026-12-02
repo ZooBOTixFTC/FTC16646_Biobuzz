@@ -31,10 +31,10 @@ public class AUTO_RedFlowerSide_v1 extends AUTO_Base_v2 {
     public static double A2_START_X = -12.5, A2_START_Y = 63;
     public static double A2_WATCH_Y = 56;              // pull forward to here and watch for the hive
     public static double A2_CUTOFF_SEC = 12;           // give up waiting for the hive at this time
-    public static double A2_FLOWER_X = -23, A2_FLOWER_Y = 57;    // backed into the end-wall flower
+    public static double A2_FLOWER_X = -26, A2_FLOWER_Y = 57;    // backed into the end-wall flower
     public static double A2_SHOT_X = -12, A2_SHOT_Y = 52;        // second shot (near where the preload shot works)
     public static double A2_SHOT_HEADING = -95;     // camera aim fixes the rest
-    public static double A2_PARK_X = -64, A2_PARK_Y = 38;
+    public static double A2_PARK_X = -64, A2_PARK_Y = 45;
     private Action toWatch, toFlower, flowerToShot, shotToPark, watchToPark;
     private boolean m_hiveSeen = false;
 
